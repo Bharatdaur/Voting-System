@@ -1,0 +1,11 @@
+app:
+  security:
+    cookies:
+      secure: true
+      same-site: ${COOKIE_SAME_SITE:None}
+
+logging:
+  level:
+    root: WARN
+    com.voting.system: INFO
+    org.springframework.security: WARN

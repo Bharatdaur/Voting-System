@@ -1,0 +1,14 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+app:
+  security:
+    cookies:
+      secure: false
+      same-site: Lax
+    rate-limit:
+      login-max-attempts: 5
+      login-window-seconds: 300
+      lockout-minutes: 15
+      api-requests-per-minute: 1000
