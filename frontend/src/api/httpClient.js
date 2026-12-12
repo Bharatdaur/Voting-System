@@ -29,11 +29,14 @@ function readCookie(name) {
   return match ? decodeURIComponent(match[1]) : null;
 }
 
-http.interceptors.request.use((config) => {
+http.interceptors.request.use(async (config) => {
   const method = (config.method || 'get').toUpperCase();
   if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(method)) {
-    const cookieToken = readCookie('XSRF-TOKEN');
-    const token = cookieToken || inMemoryCsrfToken;
+    let cookieToken = readCookie('XSRF-TOKEN');
+    let token = cookieToken || inMemoryCsrfToken;
+    if (!token && !config.url?.includes('/api/auth/csrf')) {
+      token = await ensureCsrfToken();
+    }
     if (token) {
       config.headers['X-XSRF-TOKEN'] = token;
     }
